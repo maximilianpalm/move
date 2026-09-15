@@ -29,16 +29,19 @@
 
     { "id": "arbeite_32h",          "titel": "Max Arbeitszeiterhöhung beantragen (32h)",           "erledigt": true },
      
-    { "id": "kita_neu_finden",      "titel": "Neue Kita für auswählen",                             "erledigt": false },
+    { "id": "kita_neu_finden",      "titel": "Neue Kita für auswählen",                             "erledigt": true },
     { "id": "kita_zusage",          "titel": "Platz in der neuen Kita sichern",                     "erledigt": false, "vorgaenger": ["kita_neu_finden", "kredit", "notar_faelligkeit", "arbeite_32h"] },
     { "id": "kita_alt",             "titel": "Alte Kita kündigen",                                  "erledigt": false, "vorgaenger": ["kita_zusage"] },
 
     { "id": "umzug_sicher",         "titel": "Umzug ist sicher und terminiert",                     "erledigt": false, "vorgaenger": ["kredit", "notar_faelligkeit", "kita_zusage"] },
     { "id": "kuend_wohnung",        "titel": "Aktuelle Wohnung kündigen",                           "erledigt": false, "vorgaenger": ["umzug_sicher"] },
     { "id": "umzugsfirma",          "titel": "Umzugsunternehmen beauftragen",                       "erledigt": false, "vorgaenger": ["umzug_sicher"] },
+    { "id": "internet",             "titel": "Internetverträge regeln",                             "erledigt": false, "vorgaenger": ["umzug_sicher"] },
+    { "id": "nachmieter",           "titel": "Nachmieter suchen",                                   "erledigt": false, "vorgaenger": ["umzug_sicher"] },
 
     { "id": "begehung",             "titel": "Wohnung mit Vermieter begehen",                       "erledigt": false },
-    { "id": "ausbessern",           "titel": "Alte Wohnung ausbessern neues Haus",                  "erledigt": false, "vorgaenger": ["kuend_wohnung", "begehung"] },
+    { "id": "ausbessern",           "titel": "Alte Wohnung ausbessern",                             "erledigt": false, "vorgaenger": ["kuend_wohnung", "begehung"] },
+    { "id": "wohnungsuebergabe",    "titel": "Alte Wohnung übergeben",                              "erledigt": false, "vorgaenger": ["ausbessern"] },
 
     { "id": "betreuung_lucia",      "titel": "Betreuung für Lucia während des Umzugs organisieren", "erledigt": false, "vorgaenger": ["umzugsfirma"] },
     { "id": "betreuung_simon",      "titel": "Betreuung für Simon während des Umzugs organisieren", "erledigt": false, "vorgaenger": ["umzugsfirma"] },
