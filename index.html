@@ -21,7 +21,7 @@
     { "id": "kredit",               "titel": "Bestätigung zum Kreditvertrag einholen",             "erledigt": true },
     { "id": "notar_faelligkeit",    "titel": "Fälligkeitsmeldung der Notarin",                     "erledigt": true },
     { "id": "kaufpreis_zahlen",     "titel": "Kaufpreis zahlen",                                   "erledigt": false, "vorgaenger": ["notar_faelligkeit", "kredit"] },
-    { "id": "checkliste_uebergabe", "titel": "Checkliste Hausübergabe vorbereiten",                "erledigt": false, "vorgaenger": ["kaufpreis_zahlen"] },
+    { "id": "checkliste_uebergabe", "titel": "Checkliste Hausübergabe vorbereiten",                "erledigt": false, "vorgaenger": ["kredit"] },
     { "id": "uebergabe",            "titel": "Hausübergabe durchführen",                           "erledigt": false, "vorgaenger": ["kaufpreis_zahlen", "checkliste_uebergabe"] },
     { "id": "haus_versicherung_1",  "titel": "Übernahme der alten Hausversicherung melden",        "erledigt": false, "vorgaenger": ["uebergabe"] },
     { "id": "haus_versicherung_2",  "titel": "Versicherung auswählen, ggf. wechseln",              "erledigt": false, "vorgaenger": ["uebergabe", "haus_versicherung_1"] },
