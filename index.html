@@ -16,44 +16,40 @@
 {
   "aktivitaeten": [
     { "id": "spock",                "titel": "Geburt Spock",                                       "erledigt": false },
-    { "id": "ausmisten",            "titel": "Wohnung+Keller ausmisten",                           "erledigt": false },
-    { "id": "telefonat_artur",      "titel": "Telefonat mit Artur",                                "erledigt": true },
-    { "id": "kredit",               "titel": "Bestätigung zum Kreditvertrag einholen",             "erledigt": true },
-    { "id": "notar_faelligkeit",    "titel": "Fälligkeitsmeldung der Notarin",                     "erledigt": true },
-    { "id": "kaufpreis_zahlen",     "titel": "Kaufpreis zahlen",                                   "erledigt": true, "vorgaenger": ["notar_faelligkeit", "kredit"] },
-    { "id": "checkliste_uebergabe", "titel": "Checkliste Hausübergabe vorbereiten",                "erledigt": true, "vorgaenger": ["kredit"] },
-    { "id": "uebergabe",            "titel": "Hausübergabe durchführen",                           "erledigt": true, "vorgaenger": ["kaufpreis_zahlen", "checkliste_uebergabe"] },
-    { "id": "grundbuch",            "titel": "Änderung Grundbuch",                                 "erledigt": true, "vorgaenger": ["uebergabe"] },
-    { "id": "haus_versicherung_1",  "titel": "Übernahme der alten Hausversicherung melden",        "erledigt": false, "vorgaenger": ["uebergabe"] },
-    { "id": "haus_versicherung_2",  "titel": "Versicherung auswählen, ggf. wechseln",              "erledigt": false, "vorgaenger": ["uebergabe", "haus_versicherung_1"] },
-    { "id": "schonsteinfeger",      "titel": "Meldung beim zuständigen Schornsteinfeger",          "erledigt": false, "vorgaenger": ["uebergabe"] },
-
-    { "id": "arbeite_32h",          "titel": "Max Arbeitszeiterhöhung beantragen (32h)",           "erledigt": true },
      
-    { "id": "kita_neu_finden",      "titel": "Neue Kita für auswählen",                             "erledigt": true },
-    { "id": "kita_zusage",          "titel": "Platz in der neuen Kita sichern",                     "erledigt": true, "vorgaenger": ["kita_neu_finden", "kredit", "notar_faelligkeit", "arbeite_32h"] },
-    { "id": "kita_alt",             "titel": "Alte Kita kündigen",                                  "erledigt": true, "vorgaenger": ["kita_zusage"] },
-
-    { "id": "umzug_sicher",         "titel": "Umzug ist sicher und terminiert",                     "erledigt": true, "vorgaenger": ["kredit", "notar_faelligkeit", "kita_zusage"] },
-    { "id": "kuend_wohnung",        "titel": "Aktuelle Wohnung kündigen",                           "erledigt": true, "vorgaenger": ["umzug_sicher"] },
-    { "id": "umzugsfirma",          "titel": "Umzugsunternehmen beauftragen",                       "erledigt": true, "vorgaenger": ["umzug_sicher"] },
-    { "id": "internet",             "titel": "Internetverträge regeln",                             "erledigt": true, "vorgaenger": ["umzug_sicher"] },
-    { "id": "nachmieter",           "titel": "Nachmieter suchen",                                   "erledigt": false, "vorgaenger": ["umzug_sicher"] },
-
-    { "id": "begehung",             "titel": "Wohnung mit Vermieter begehen",                       "erledigt": true },
-    { "id": "ausbessern",           "titel": "Alte Wohnung ausbessern",                             "erledigt": false, "vorgaenger": ["kuend_wohnung", "begehung"] },
+    { "id": "jka_meldung",          "titel": "Meldebescheinigung an 'Jung kauft Alt' senden",       "erledigt": false },
+    { "id": "jka_grunbuch",         "titel": "Grundbuchänderung an 'Jung kauft Alt' senden",        "erledigt": false },
+    { "id": "jka_kind",             "titel": "Geburtsurkunde an 'Jung kauft Alt' senden",           "erledigt": false, "vorgaenger": ["spock"] },
+     
+    
+    { "id": "anruf_kappe",          "titel": "Anruf Hr. Kappe wegen Übergabe und Ausbesserungen",   "erledigt": false },
+    { "id": "ausbessern",           "titel": "Alte Wohnung ausbessern",                             "erledigt": false, "vorgaenger": ["anruf_kappe"] },
     { "id": "wohnungsuebergabe",    "titel": "Alte Wohnung übergeben",                              "erledigt": false, "vorgaenger": ["ausbessern"] },
 
-    { "id": "betreuung_lucia",      "titel": "Betreuung für Lucia während des Umzugs organisieren", "erledigt": false, "vorgaenger": ["umzugsfirma"] },
-    { "id": "betreuung_simon",      "titel": "Betreuung für Simon während des Umzugs organisieren", "erledigt": false, "vorgaenger": ["umzugsfirma"] },
-    { "id": "kisten_packen",        "titel": "Kisten packen",                                       "erledigt": false, "vorgaenger": ["ausmisten", "betreuung_simon"] },
-    { "id": "umzug",                "titel": "Umzug durchführen",                                   "erledigt": false, "vorgaenger": ["umzugsfirma", "kisten_packen", "betreuung_lucia"] },
-    { "id": "nachsende",            "titel": "Nachsendeauftrag einrichten",                         "erledigt": false, "vorgaenger": ["umzug"] },
-    { "id": "ummelden",             "titel": "Ummelden beim Einwohnermeldeamt",                     "erledigt": false, "vorgaenger": ["umzug"] },
-    { "id": "adresse_mitteilen",    "titel": "Neue Adresse mitteilen (Notarin und alle anderen)",   "erledigt": false, "vorgaenger": ["umzug"] },
-    { "id": "jka_meldung",          "titel": "Meldebescheinigung an 'Jung kauft Alt' senden",       "erledigt": false, "vorgaenger": ["umzug"] },
-    { "id": "jka_grunbuch",         "titel": "Grundbuchänderung an 'Jung kauft Alt' senden",        "erledigt": false, "vorgaenger": ["grundbuch"] },
-    { "id": "jka_kind",             "titel": "Geburtsurkunde an 'Jung kauft Alt' senden",           "erledigt": false, "vorgaenger": ["spock"] }
+    { "id": "haus_versicherung_3",  "titel": "Termin Provinzial vor Ort vereinbaren",               "erledigt": false },
+    { "id": "kfz_ummelden",         "titel": "Kfz ummelden (Fahrzeugschein?)",                      "erledigt": false },
+    { "id": "adresse_mitteilen",    "titel": "Neue Adresse mitteilen",                              "erledigt": false },
+
+    { "id": "anruf_artur",          "titel": "Anruf Artur: Stand/Besichtigung/notw. Planung",       "erledigt": false },
+     
+    { "id": "firma_daemmung",       "titel": "Firma für Dämmung suchen",                            "erledigt": false },
+    { "id": "bohrung",              "titel": "Probebohrung EG/OG wegen Einblasdämmung",             "erledigt": false, "vorgaenger": ["firma_daemmung"] },
+
+    { "id": "heizlast_ermitteln",   "titel": "Heizlast ermitteln",                                  "erledigt": false, "vorgaenger": ["bohrung"] },
+     
+    { "id": "heizkoerper_sizing",   "titel": "Heizkörper Art/Typ festlegen (2-/3-fach-verglast?)",  "erledigt": false, "vorgaenger": ["heizlast_ermitteln"] },
+    { "id": "heizkoerper_aussuchen","titel": "Heizkörper aussuchen",                                "erledigt": false, "vorgaenger": ["heizkoerper_sizing"] },
+    { "id": "heizkoerper_bestellen","titel": "Heizkörper bestellen",                                "erledigt": false, "vorgaenger": ["heizkoerper_aussuchen"] },
+    { "id": "heizkoerpertausch",    "titel": "Heizkörper tauschen",                                 "erledigt": false, "vorgaenger": ["heizkoerper_bestellen"] },
+     
+    { "id": "fenster_sizing",       "titel": "Fenster Art/Typ festlegen (2-/3-fach-verglast?)",     "erledigt": false, "vorgaenger": ["heizlast_ermitteln"] },
+    { "id": "fenster_aussuchen",    "titel": "Fenster aussuchen",                                   "erledigt": false, "vorgaenger": ["fenster_sizing"] },
+    { "id": "fenster_bestellen",    "titel": "Fenster bestellen",                                   "erledigt": false, "vorgaenger": ["fenster_aussuchen"] },
+    { "id": "fenstertausch",        "titel": "Fenster tauschen",                                    "erledigt": false, "vorgaenger": ["fenster_bestellen"] },
+    { "id": "einblasdaemmung",      "titel": "Einblasdämmung",                                      "erledigt": false, "vorgaenger": ["fenstertausch"] },
+
+    { "id": "sanitaer_planen",       "titel": "Sanitär planen: Leitungen, Bäder, Küche",            "erledigt": false },
+    { "id": "kueche_planen",         "titel": "Küche planen: Budget, Statik, Platz",                "erledigt": false }
   ]
 }
 </script>
